@@ -63,6 +63,8 @@ add_library(raytracer_core
     src/geometry/shape.h
     src/geometry/plane.h
     src/geometry/plane.cpp
+    src/geometry/triangle.h
+    src/geometry/triangle.cpp
     src/render/camera.h
     src/render/camera.cpp
     src/render/trace.h
@@ -133,6 +135,7 @@ if(BUILD_TESTING)
         tests/ray/test_ray.cpp
         tests/geometry/test_sphere.cpp
         tests/geometry/test_plane.cpp
+        tests/geometry/test_triangle.cpp
         tests/render/test_camera.cpp
         tests/render/test_trace.cpp
         tests/image/test_image.cpp
