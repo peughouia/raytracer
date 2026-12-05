@@ -80,3 +80,23 @@ TEST_CASE("Vector normalisation", "[vector][math]") {
 
     REQUIRE_THAT(math::Vector(3, 4, 12).normalised().length(), WithinAbs(1.0, tolerance));
 }
+
+TEST_CASE("Vector cross product", "[vector][math]") {
+    SECTION("orthonormal basis") {
+        requireVectorsEqual(math::Vector(1, 0, 0).cross(math::Vector(0, 1, 0)), math::Vector(0, 0, 1));
+        requireVectorsEqual(math::Vector(0, 1, 0).cross(math::Vector(0, 0, 1)), math::Vector(1, 0, 0));
+        requireVectorsEqual(math::Vector(0, 0, 1).cross(math::Vector(1, 0, 0)), math::Vector(0, 1, 0));
+    }
+
+    SECTION("anticommutativity") {
+        requireVectorsEqual(math::Vector(0, 1, 0).cross(math::Vector(1, 0, 0)), math::Vector(0, 0, -1));
+    }
+
+    SECTION("parallel vectors give zero vector") {
+        requireVectorsEqual(math::Vector(2, 4, 6).cross(math::Vector(1, 2, 3)), math::Vector(0, 0, 0));
+    }
+
+    SECTION("general 3D vectors") {
+        requireVectorsEqual(math::Vector(1, 2, 3).cross(math::Vector(4, 5, 7)), math::Vector(-1, 5, -3));
+    }
+}
