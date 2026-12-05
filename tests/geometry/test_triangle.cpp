@@ -83,6 +83,16 @@ TEST_CASE("Triangle ray intersection", "[geometry][triangle]") {
         auto hit = triangle.hit(ray);
         REQUIRE_FALSE(hit.has_value());
     }
+
+    SECTION("ray hitting from behind still hits (double-sided)") {
+        Ray ray(Vector(0, 0, 11), Vector(0, 0, -1));
+
+        auto hit = triangle.hit(ray);
+        REQUIRE(hit.has_value());
+        REQUIRE_THAT(hit->t, WithinAbs(6.0, tolerance));
+        requireVectorsEqual(hit->point, Vector(0, 0, 5));
+        requireVectorsEqual(hit->normal, Vector(0, 0, -1));
+    }
 }
 
 TEST_CASE("Scene finds nearest hit with a Triangle", "[scene][triangle]") {
