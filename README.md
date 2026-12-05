@@ -1,6 +1,6 @@
 # Raytracer Live Demo 2026
 
-> **Context:** Une équipe développe un outil de rendu (*ray tracer*) pour un studio qui produit des films d’animation pour enfants. Les designers ont déjà storyboardé et modélisé les scènes en 3D (à base de triangles) ; il reste à les rendre. Notre rôle est de comprendre le besoin réel et résoudre les potentiels problèmes (voir [docs/discovery/discovery-report.md](file:///d:/MT5%20HETIC/raytracer/docs/discovery/discovery-report.md)).
+> **Context:** A team is developing a rendering engine (*ray tracer*) for a studio that produces animated films for children. Designers have already storyboarded and modeled the 3D scenes (based on triangles); what remains is rendering them. Our role is to understand the real needs and solve potential issues (see [docs/discovery/discovery-report.md](docs/discovery/discovery-report.md)).
 
 ---
 
