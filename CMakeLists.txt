@@ -43,6 +43,19 @@ target_include_directories(lodepng SYSTEM PUBLIC
     ${lodepng_SOURCE_DIR}
 )
 
+# stb: single-header JPEG writer (stb_image_write.h) and reader for tests (stb_image.h)
+FetchContent_Declare(
+    stb
+    GIT_REPOSITORY https://github.com/nothings/stb.git
+    GIT_TAG        6b5799bae8a1fe3792691ef4b72ae26434c3e799
+)
+FetchContent_MakeAvailable(stb)
+
+add_library(stb INTERFACE)
+target_include_directories(stb SYSTEM INTERFACE
+    ${stb_SOURCE_DIR}
+)
+
 # ==============================================================================
 # Raytracer Core Library
 # ==============================================================================
@@ -82,12 +95,15 @@ add_library(raytracer_core
     src/output/image_saver.h
     src/output/png_saver.h
     src/output/png_saver.cpp
+    src/output/jpeg_saver.h
+    src/output/jpeg_saver.cpp
 )
 
 target_link_libraries(raytracer_core PUBLIC
     project_warnings
 PRIVATE
     lodepng
+    stb
 )
 
 target_include_directories(raytracer_core PUBLIC
@@ -140,6 +156,7 @@ if(BUILD_TESTING)
         tests/render/test_trace.cpp
         tests/image/test_image.cpp
         tests/output/test_png_saver.cpp
+        tests/output/test_jpeg_saver.cpp
         tests/material/test_material.cpp
         tests/material/test_lambert_shader.cpp
         tests/light/test_light.cpp
@@ -154,6 +171,7 @@ if(BUILD_TESTING)
         raytracer_core
         Catch2::Catch2WithMain
         lodepng
+        stb
     )
 
     set_target_properties(raytracer_tests PROPERTIES

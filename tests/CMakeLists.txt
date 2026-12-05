@@ -10,6 +10,7 @@ target_sources(raytracer_tests PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/render/test_trace.cpp
     ${CMAKE_CURRENT_LIST_DIR}/image/test_image.cpp
     ${CMAKE_CURRENT_LIST_DIR}/output/test_png_saver.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/output/test_jpeg_saver.cpp
     ${CMAKE_CURRENT_LIST_DIR}/material/test_material.cpp
     ${CMAKE_CURRENT_LIST_DIR}/material/test_lambert_shader.cpp
     ${CMAKE_CURRENT_LIST_DIR}/light/test_light.cpp
